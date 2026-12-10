@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042246-1A5A-smallest-ising-uniqueness-set",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X_k=\\{-1,+1\\}^k$. For $L\\subseteq\\{1,\\ldots,k\\}$, let $w_L(x)=\\prod_{j\\in L}x_j$, with $w_\\varnothing=1$. Let $B_2^k$ be the real span of the Walsh functions $w_L$ with $|L|\\le 2$. A subset $U\\subseteq X_k$ is a uniqueness set for $(B_2^k)_+$ if every $f\\in B_2^k$ that is nonnegative on all of $X_k$ and vanishes on $U$ is identically zero. Write $u(k,2)$ for the minimum cardinality of such a set.\n\nProve that for every integer $k\\ge 0$, every uniqueness set for $(B_2^k)_+$ has at least $k+1$ elements. Prove that $u(k,2)=k+1$ for every $k\\ge 3$ and that $u(2,2)=4$.",
+          "title": "Skalski–Stroiński conjecture on the smallest uniqueness set for the Ising cone",
+          "value": "The minimum is the least number of distinct configurations in a sample for which a maximum likelihood estimator can exist in the complete-graph Ising model."
+        },
+        "zh": {
+          "statement": "设 $X_k=\\{-1,+1\\}^k$。对每个 $L\\subseteq\\{1,\\ldots,k\\}$，定义 $w_L(x)=\\prod_{j\\in L}x_j$，其中 $w_\\varnothing=1$。令 $B_2^k$ 为所有满足 $|L|\\le 2$ 的 Walsh 函数 $w_L$ 的实线性张成空间。若任意 $f\\in B_2^k$ 在整个 $X_k$ 上非负且在 $U$ 上为零时必恒为零，则称 $U\\subseteq X_k$ 为 $(B_2^k)_+$ 的唯一性集。记 $u(k,2)$ 为这类集合的最小基数。\n\n证明对每个整数 $k\\ge 0$，$(B_2^k)_+$ 的任意唯一性集至少有 $k+1$ 个元素。证明对每个 $k\\ge 3$ 都有 $u(k,2)=k+1$，并且 $u(2,2)=4$。",
+          "title": "Skalski 与 Stroiński 关于伊辛锥最小唯一性集的猜想",
+          "value": "这个最小值给出了完全图伊辛模型中，极大似然估计量可能存在时，样本至少需要包含的不同构型数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tomasz Skalski",
+          "Tomasz Stroiński"
+        ],
+        "locator": "§3.1, Conjecture 3.7, p. 10. Definition 1.1, p. 1, and §1.2, pp. 2–3, define the objects. The minimum is defined at the start of §3, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Skalski and Stroiński pose Conjecture 3.7. Their Theorem 2.5 and Theorem 3.6 give the upper bound for dimensions at least three and the full-degree value in dimension two. The fixed TrureTuring theorem D5.S3.Combinatorics.IsingUniquenessSets.result also proves the universal lower bound and establishes the equality for every dimension at least three.",
+        "revision": "359b1cd84eeda8a73652e1b758080ba89a9f054e",
+        "sha256": "5e58daa19a3c683e6b4a0e8cb3635496c38512836d6ae5ece30b0a3c3a2d5b88"
+      },
+      "state": "preparing",
+      "target_digest": "8d92b3dac924cda05f32b972aeb30a08414ef775e12969343b89d3e1d3251a29"
+    }
+  }
 }
