@@ -24,6 +24,30 @@
           "value": "这个最小值给出了完全图伊辛模型中，极大似然估计量可能存在时，样本至少需要包含的不同构型数。"
         }
       },
+      "review": {
+        "boundary_cases": "For k=0 the indexing type is empty and the cube has one point. At k=1 the degree-two truncation includes the constant and the single coordinate. At k=2 the degree equals the dimension and only the four-point cube qualifies.",
+        "correspondence": {
+          "conclusion": "The target requires the inclusive bound k+1≤|U| for every uniqueness set, then equality for k≥3 and the exact value four in dimension two.",
+          "correspondence": "The lower bound directly encodes the prose of Conjecture 3.7 and combines with the paper's W_{1,k} upper witness in dimensions at least three. The full-degree endpoint in Remark 2.1(1) and Theorem 3.6(6) determines the two-dimensional value, where the printed equality fails.",
+          "definitions": "Section 1.1 and Definition 1.1 on p. 2 give the sign cube, pointwise nonnegative cone and uniqueness test. Section 1.2 on pp. 2–3 defines the real Walsh span, §1.3 on p. 3 identifies the complete-graph Ising model, and the opening of §3 on p. 7 defines u(k,q).",
+          "hypotheses": "The lower bound quantifies over each natural dimension and every finite subset that meets the uniqueness criterion. The equality k+1 has the explicit hypothesis k≥3. The two-dimensional value specializes both parameters to two.",
+          "reviewer": "site-review-VNJ5-_rVJkxVzXZ3FGLOQxSlgDclXhvB71rUjoqA3KY",
+          "scope": "The proposition follows the fixed #10022 reading, with the paper's span formula extended to dimensions zero and one for the lower bound. The paper's wider MLE existence question and classification of all minimizers have their own coordinates.",
+          "source_statement": "Conjecture 3.7 in arXiv:2511.20925v1, §3.1, p. 10 gives the displayed equality and explicitly asks for the exclusion of uniqueness sets with at most k points."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the sign, Walsh functions, span, uniqueness predicate and minimum locally. The later proof submission imports the fixed TrureTuring module to prove the proposition.",
+        "domains": "Each cube point is a function Fin k → Bool, with true read as +1. Coordinate subsets and point subsets are finsets. The span and function values are real and cardinalities are natural numbers.",
+        "evidence": {
+          "audit_sha256": "acdc495f26be07b65ca579effea5f49075d860839e7138fa892383e33c4db484",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f09350ba6b4f31efe91e8a3ecd0e15e147852a10d9170e2c09cc320d61f70f7e"
+        },
+        "nonvacuity": "The full finite cube always qualifies, since vanishing holds at every point. The size set defining sInf therefore has a member. For k≥3 the paper's W_{1,k} construction realizes size k+1.",
+        "preparer": "site-publication-ce34b2d1d59e3965ed6df01d510b96d1757a18fb",
+        "reviewer": "site-review-VNJ5-_rVJkxVzXZ3FGLOQxSlgDclXhvB71rUjoqA3KY",
+        "source_sha256": "67f3928b16e0029efb8e187749101721ee11f8e9ad4ed1f9b6524bef9a6a0947",
+        "target_digest": "8d92b3dac924cda05f32b972aeb30a08414ef775e12969343b89d3e1d3251a29"
+      },
       "source": {
         "authors": [
           "Tomasz Skalski",
@@ -35,7 +59,7 @@
         "revision": "ce34b2d1d59e3965ed6df01d510b96d1757a18fb",
         "sha256": "67f3928b16e0029efb8e187749101721ee11f8e9ad4ed1f9b6524bef9a6a0947"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8d92b3dac924cda05f32b972aeb30a08414ef775e12969343b89d3e1d3251a29"
     }
   }
