@@ -29,11 +29,11 @@
           "Tomasz Skalski",
           "Tomasz Stroiński"
         ],
-        "locator": "§3.1, Conjecture 3.7, p. 10. Definition 1.1, p. 1, and §1.2, pp. 2–3, define the objects. The minimum is defined at the start of §3, p. 7.",
+        "locator": "§3.1, Conjecture 3.7, p. 10. Definition 1.1, p. 2, and §1.2, pp. 2–3, define the objects. The minimum is defined at the start of §3, p. 7.",
         "path": "README.md",
         "prior_credit": "Skalski and Stroiński pose Conjecture 3.7. Their Theorem 2.5 and Theorem 3.6 give the upper bound for dimensions at least three and the full-degree value in dimension two. The fixed TrureTuring theorem D5.S3.Combinatorics.IsingUniquenessSets.result also proves the universal lower bound and establishes the equality for every dimension at least three.",
-        "revision": "359b1cd84eeda8a73652e1b758080ba89a9f054e",
-        "sha256": "5e58daa19a3c683e6b4a0e8cb3635496c38512836d6ae5ece30b0a3c3a2d5b88"
+        "revision": "ce34b2d1d59e3965ed6df01d510b96d1757a18fb",
+        "sha256": "67f3928b16e0029efb8e187749101721ee11f8e9ad4ed1f9b6524bef9a6a0947"
       },
       "state": "preparing",
       "target_digest": "8d92b3dac924cda05f32b972aeb30a08414ef775e12969343b89d3e1d3251a29"
