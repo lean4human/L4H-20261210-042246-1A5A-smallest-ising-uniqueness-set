@@ -14,6 +14,22 @@ Tomasz Skalski and Tomasz Stroiński, arXiv:2511.20925v1, Conjecture 3.7, p. 10.
 
 The lower bound uses the same Walsh span formula for $k=0$ and $k=1$. In Lean, the cube is represented by $\mathrm{Fin}(k)\to\mathrm{Bool}$, with true representing $+1$ and false representing $-1$.
 
+## Source attribution
+
+Authors: Tomasz Skalski, Tomasz Stroiński
+
+Location: §3.1, Conjecture 3.7, p. 10. Definition 1.1, p. 2, and §1.2, pp. 2–3, define the objects. The minimum is defined at the start of §3, p. 7.
+
+Skalski and Stroiński pose Conjecture 3.7. Their Theorem 2.5 and Theorem 3.6 give the upper bound for dimensions at least three and the full-degree value in dimension two. The fixed TrureTuring theorem D5.S3.Combinatorics.IsingUniquenessSets.result also proves the universal lower bound and establishes the equality for every dimension at least three.
+
+Previous manuscript commit: `359b1cd84eeda8a73652e1b758080ba89a9f054e`
+
+## 中文题面
+
+设 $X_k=\{-1,+1\}^k$。对每个 $L\subseteq\{1,\ldots,k\}$，定义 $w_L(x)=\prod_{j\in L}x_j$，其中 $w_\varnothing=1$。令 $B_2^k$ 为所有满足 $|L|\le 2$ 的 Walsh 函数 $w_L$ 的实线性张成空间。若任意 $f\in B_2^k$ 在整个 $X_k$ 上非负且在 $U$ 上为零时必恒为零，则称 $U\subseteq X_k$ 为 $(B_2^k)_+$ 的唯一性集。记 $u(k,2)$ 为这类集合的最小基数。
+
+证明对每个整数 $k\ge 0$，$(B_2^k)_+$ 的任意唯一性集至少有 $k+1$ 个元素。证明对每个 $k\ge 3$ 都有 $u(k,2)=k+1$，并且 $u(2,2)=4$。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
