@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X_k=\\{-1,+1\\}^k$. For $L\\subseteq\\{1,\\ldots,k\\}$, let $w_L(x)=\\prod_{j\\in L}x_j$, with $w_\\varnothing=1$.",
+      "id": "cube-and-walsh",
+      "lean_fragment": "def IsingUniquenessTarget.sgn (b : Bool) : ℝ := if b then 1 else -1\n\n/-- The Walsh function indexed by the coordinate set L. -/\ndef IsingUniquenessTarget.walsh {k : ℕ} (L : Finset (Fin k)) (x : Fin k → Bool) : ℝ :=\n  ∏ j ∈ L, IsingUniquenessTarget.sgn (x j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_2^k$ be the real span of the Walsh functions $w_L$ with $|L|\\le 2$.",
+      "id": "degree-two-real-span",
+      "lean_fragment": "def IsingUniquenessTarget.walshSpace (k q : ℕ) : Submodule ℝ ((Fin k → Bool) → ℝ) :=\n  Submodule.span ℝ {f | ∃ L : Finset (Fin k), L.card ≤ q ∧ f = IsingUniquenessTarget.walsh L}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $U\\subseteq X_k$ is a uniqueness set for $(B_2^k)_+$ if every $f\\in B_2^k$ that is nonnegative on all of $X_k$ and vanishes on $U$ is identically zero.",
+      "id": "nonnegative-uniqueness",
+      "lean_fragment": "def IsingUniquenessTarget.IsSetOfUniqueness (k q : ℕ) (U : Finset (Fin k → Bool)) : Prop :=\n  ∀ φ ∈ IsingUniquenessTarget.walshSpace k q, (∀ x, 0 ≤ φ x) →\n    (∀ x ∈ U, φ x = 0) → φ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $u(k,2)$ for the minimum cardinality of such a set.",
+      "id": "minimum-cardinality",
+      "lean_fragment": "noncomputable def IsingUniquenessTarget.minUniqueness (k q : ℕ) : ℕ :=\n  sInf {n | ∃ U : Finset (Fin k → Bool), U.card = n ∧\n    IsingUniquenessTarget.IsSetOfUniqueness k q U}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $k\\ge 0$, every uniqueness set for $(B_2^k)_+$ has at least $k+1$ elements.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "  (∀ k : ℕ, ∀ U : Finset (Fin k → Bool),\n    IsingUniquenessTarget.IsSetOfUniqueness k 2 U → k + 1 ≤ U.card) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $u(k,2)=k+1$ for every $k\\ge 3$",
+      "id": "exact-minimum-from-dimension-three",
+      "lean_fragment": "  (∀ k : ℕ, 3 ≤ k → IsingUniquenessTarget.minUniqueness k 2 = k + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $u(2,2)=4$.",
+      "id": "dimension-two",
+      "lean_fragment": "  IsingUniquenessTarget.minUniqueness 2 2 = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lower bound uses the same Walsh span formula for $k=0$ and $k=1$. In Lean, the cube is represented by $\\mathrm{Fin}(k)\\to\\mathrm{Bool}$, with true representing $+1$ and false representing $-1$.",
+      "id": "small-dimensions-and-sign-encoding",
+      "lean_fragment": "def IsingUniquenessTarget.sgn (b : Bool) : ℝ := if b then 1 else -1\n\n/-- The Walsh function indexed by the coordinate set L. -/\ndef IsingUniquenessTarget.walsh {k : ℕ} (L : Finset (Fin k)) (x : Fin k → Bool) : ℝ :=\n  ∏ j ∈ L, IsingUniquenessTarget.sgn (x j)\n\n/-- The real span of Walsh functions of degree at most q. -/\ndef IsingUniquenessTarget.walshSpace (k q : ℕ) : Submodule ℝ ((Fin k → Bool) → ℝ) :=\n  Submodule.span ℝ {f | ∃ L : Finset (Fin k), L.card ≤ q ∧ f = IsingUniquenessTarget.walsh L}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce34b2d1d59e3965ed6df01d510b96d1757a18fb",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the universal lower bound and the exact minimum from dimension three, with the full-degree value four separately included in dimension two.",
+      "credit": "Tomasz Skalski and Tomasz Stroiński posed Conjecture 3.7 in arXiv:2511.20925v1 in 2025. They give the upper witness and full-degree value in the cited ranges. The fixed TrureTuring theorem supplies the formal proof of all three clauses.",
+      "motivation": "In the complete-graph Ising exponential family, uniqueness for the nonnegative Walsh cone controls when a sample of distinct configurations can support a maximum likelihood estimate.",
+      "statement": "Let $X_k=\\{-1,+1\\}^k$. For $L\\subseteq\\{1,\\ldots,k\\}$, let $w_L(x)=\\prod_{j\\in L}x_j$, with $w_\\varnothing=1$. Let $B_2^k$ be the real span of the Walsh functions $w_L$ with $|L|\\le 2$. A subset $U\\subseteq X_k$ is a uniqueness set for $(B_2^k)_+$ if every $f\\in B_2^k$ that is nonnegative on all of $X_k$ and vanishes on $U$ is identically zero. Write $u(k,2)$ for the minimum cardinality of such a set.\n\nProve that for every integer $k\\ge 0$, every uniqueness set for $(B_2^k)_+$ has at least $k+1$ elements. Prove that $u(k,2)=k+1$ for every $k\\ge 3$ and that $u(2,2)=4$.",
+      "title": "Skalski–Stroiński conjecture on the smallest uniqueness set for the Ising cone"
+    },
+    "zh": {
+      "contribution": "冻结目标陈述所有自然维度的普遍下界、三维起可以达到的精确最小基数，以及二维的满次数值四。",
+      "credit": "Tomasz Skalski 与 Tomasz Stroiński 在 2025 年的 arXiv:2511.20925v1 中提出猜想 3.7，并在论文中给出适用维度的上界见证和满次数值。固定的 TrureTuring 定理提供三项结论的形式化证明。",
+      "motivation": "在完全图伊辛指数族中，非负 Walsh 锥的唯一性条件决定哪些样本构型可以支持极大似然估计。最小基数给出可能达到这一条件的最少不同构型数。",
+      "statement": "设 $X_k=\\{-1,+1\\}^k$。对每个 $L\\subseteq\\{1,\\ldots,k\\}$，定义 $w_L(x)=\\prod_{j\\in L}x_j$，其中 $w_\\varnothing=1$。令 $B_2^k$ 为所有满足 $|L|\\le 2$ 的 Walsh 函数 $w_L$ 的实线性张成空间。若任意 $f\\in B_2^k$ 在整个 $X_k$ 上非负且在 $U$ 上为零时必恒为零，则称 $U\\subseteq X_k$ 为 $(B_2^k)_+$ 的唯一性集。记 $u(k,2)$ 为这类集合的最小基数。\n\n证明对每个整数 $k\\ge 0$，$(B_2^k)_+$ 的任意唯一性集至少有 $k+1$ 个元素。证明对每个 $k\\ge 3$ 都有 $u(k,2)=k+1$，并且 $u(2,2)=4$。",
+      "title": "Skalski 与 Stroiński 关于伊辛锥最小唯一性集的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042246-1A5A-smallest-ising-uniqueness-set",
+  "review_scope": {
+    "boundary_cases": "For k=0 the indexing type is empty and the cube has one point. At k=1 the degree-two truncation includes the constant and the single coordinate. At k=2 the degree equals the dimension and only the four-point cube qualifies.",
+    "correspondence": {
+      "conclusion": "The target requires the inclusive bound k+1≤|U| for every uniqueness set, then equality for k≥3 and the exact value four in dimension two.",
+      "correspondence": "The lower bound directly encodes the prose of Conjecture 3.7 and combines with the paper's W_{1,k} upper witness in dimensions at least three. The full-degree endpoint in Remark 2.1(1) and Theorem 3.6(6) determines the two-dimensional value, where the printed equality fails.",
+      "definitions": "Section 1.1 and Definition 1.1 on p. 2 give the sign cube, pointwise nonnegative cone and uniqueness test. Section 1.2 on pp. 2–3 defines the real Walsh span, §1.3 on p. 3 identifies the complete-graph Ising model, and the opening of §3 on p. 7 defines u(k,q).",
+      "hypotheses": "The lower bound quantifies over each natural dimension and every finite subset that meets the uniqueness criterion. The equality k+1 has the explicit hypothesis k≥3. The two-dimensional value specializes both parameters to two.",
+      "reviewer": "site-review-VNJ5-_rVJkxVzXZ3FGLOQxSlgDclXhvB71rUjoqA3KY",
+      "scope": "The proposition follows the fixed #10022 reading, with the paper's span formula extended to dimensions zero and one for the lower bound. The paper's wider MLE existence question and classification of all minimizers have their own coordinates.",
+      "source_statement": "Conjecture 3.7 in arXiv:2511.20925v1, §3.1, p. 10 gives the displayed equality and explicitly asks for the exclusion of uniqueness sets with at most k points."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the sign, Walsh functions, span, uniqueness predicate and minimum locally. The later proof submission imports the fixed TrureTuring module to prove the proposition.",
+    "domains": "Each cube point is a function Fin k → Bool, with true read as +1. Coordinate subsets and point subsets are finsets. The span and function values are real and cardinalities are natural numbers.",
+    "nonvacuity": "The full finite cube always qualifies, since vanishing holds at every point. The size set defining sInf therefore has a member. For k≥3 the paper's W_{1,k} construction realizes size k+1.",
+    "preparer": "site-publication-ce34b2d1d59e3965ed6df01d510b96d1757a18fb",
+    "reviewer": "site-review-VNJ5-_rVJkxVzXZ3FGLOQxSlgDclXhvB71rUjoqA3KY",
+    "source_sha256": "67f3928b16e0029efb8e187749101721ee11f8e9ad4ed1f9b6524bef9a6a0947",
+    "target_digest": "8d92b3dac924cda05f32b972aeb30a08414ef775e12969343b89d3e1d3251a29"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tomasz Skalski",
+      "Tomasz Stroiński"
+    ],
+    "locator": "§3.1, Conjecture 3.7, p. 10. Definition 1.1, p. 2, and §1.2, pp. 2–3, define the objects. The minimum is defined at the start of §3, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Skalski and Stroiński pose Conjecture 3.7. Their Theorem 2.5 and Theorem 3.6 give the upper bound for dimensions at least three and the full-degree value in dimension two. The fixed TrureTuring theorem D5.S3.Combinatorics.IsingUniquenessSets.result also proves the universal lower bound and establishes the equality for every dimension at least three.",
+    "revision": "ce34b2d1d59e3965ed6df01d510b96d1757a18fb",
+    "sha256": "67f3928b16e0029efb8e187749101721ee11f8e9ad4ed1f9b6524bef9a6a0947"
+  },
+  "source_digest": "67f3928b16e0029efb8e187749101721ee11f8e9ad4ed1f9b6524bef9a6a0947",
+  "sources": {
+    "README.md": {
+      "sha256": "67f3928b16e0029efb8e187749101721ee11f8e9ad4ed1f9b6524bef9a6a0947"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Interpret the two cube coordinates as real signs. -/\ndef IsingUniquenessTarget.sgn (b : Bool) : ℝ := if b then 1 else -1\n\n/-- The Walsh function indexed by the coordinate set L. -/\ndef IsingUniquenessTarget.walsh {k : ℕ} (L : Finset (Fin k)) (x : Fin k → Bool) : ℝ :=\n  ∏ j ∈ L, IsingUniquenessTarget.sgn (x j)\n\n/-- The real span of Walsh functions of degree at most q. -/\ndef IsingUniquenessTarget.walshSpace (k q : ℕ) : Submodule ℝ ((Fin k → Bool) → ℝ) :=\n  Submodule.span ℝ {f | ∃ L : Finset (Fin k), L.card ≤ q ∧ f = IsingUniquenessTarget.walsh L}\n\n/-- A uniqueness set detects every nonzero nonnegative function in the span. -/\ndef IsingUniquenessTarget.IsSetOfUniqueness (k q : ℕ) (U : Finset (Fin k → Bool)) : Prop :=\n  ∀ φ ∈ IsingUniquenessTarget.walshSpace k q, (∀ x, 0 ≤ φ x) →\n    (∀ x ∈ U, φ x = 0) → φ = 0\n\n/-- The least size of a uniqueness set for the nonnegative cone. -/\nnoncomputable def IsingUniquenessTarget.minUniqueness (k q : ℕ) : ℕ :=\n  sInf {n | ∃ U : Finset (Fin k → Bool), U.card = n ∧\n    IsingUniquenessTarget.IsSetOfUniqueness k q U}\n\n/-- Conjecture 3.7 with its dimension ranges and the two-dimensional value. -/\ndef wishpool_target_prop : Prop :=\n  (∀ k : ℕ, ∀ U : Finset (Fin k → Bool),\n    IsingUniquenessTarget.IsSetOfUniqueness k 2 U → k + 1 ≤ U.card) ∧\n  (∀ k : ℕ, 3 ≤ k → IsingUniquenessTarget.minUniqueness k 2 = k + 1) ∧\n  IsingUniquenessTarget.minUniqueness 2 2 = 4\n",
+    "state": "preparing",
+    "target_digest": "8d92b3dac924cda05f32b972aeb30a08414ef775e12969343b89d3e1d3251a29"
+  },
+  "target_id": "proposition"
+}

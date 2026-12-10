@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k=0 only the empty L is available. The same product gives the constant one at the unique cube point.",
+      "clause": "cube-and-walsh",
+      "conclusion": "The real-valued generator is the product of the indicated coordinates, with value one for the empty product.",
+      "definitions": "The bijection sends each Boolean coordinate to its real sign. The product over L is precisely the Walsh generator.",
+      "dependencies": "The local sign definition feeds the big-operator product over the finite coordinate set.",
+      "hypotheses": "Membership in Fin k enforces the coordinate range from one through k under reindexing.",
+      "nonvacuity": "There is a sign tuple in every dimension and the empty index set gives a Walsh generator in every dimension.",
+      "quantifiers": "For each k the formula uses every sign tuple x and every finite coordinate subset L.",
+      "scope_and_credit": "Section 1.2 of Skalski and Stroiński defines r_j and the Walsh products, citing Bogdan et al. and Jendrej et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k is zero or one, the available subsets already have size less than or equal to two.",
+      "clause": "degree-two-real-span",
+      "conclusion": "At q=2 this is exactly the space B_2^k of real linear combinations of Walsh functions of degree at most two.",
+      "definitions": "Submodule.span over ℝ gives the real linear span of the Walsh generators specified by the cardinality predicate.",
+      "dependencies": "The span is formed in the real function space on Boolean-valued coordinate tuples and uses the local Walsh product.",
+      "hypotheses": "The generator bound is inclusive. The family contains the empty set, singleton sets and pairs whenever available.",
+      "nonvacuity": "The empty-set generator gives the real constant one for each k, including the zero-dimensional cube.",
+      "quantifiers": "The generator condition ranges over every coordinate finset of size at most q and the target takes q=2.",
+      "scope_and_credit": "The Walsh span comes from §1.2 and §1.3 of the fixed paper, with the low-dimensional convention given in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set imposes no vanishing constraint and the constant one witnesses failure of uniqueness. The full cube satisfies the predicate.",
+      "clause": "nonnegative-uniqueness",
+      "conclusion": "The equality φ=0 is equality of functions on the cube and therefore gives pointwise zero everywhere.",
+      "definitions": "The predicate treats the nonnegative cone as span membership combined with pointwise nonnegativity.",
+      "dependencies": "This predicate uses the real Walsh span and function equality in the full real-valued function space.",
+      "hypotheses": "For the implication the function belongs to the span, is nonnegative on the whole cube, and vanishes on U.",
+      "nonvacuity": "The zero function belongs to the tested cone, and the whole cube is a finset that satisfies uniqueness.",
+      "quantifiers": "The statement ranges over each real function in the span and tests nonnegativity at every cube point and vanishing at every point of U.",
+      "scope_and_credit": "Definition 1.1 on p. 2 follows Bogdan, Bosy and Skalski and supplies the cone version used in this problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even the zero-dimensional cube is a nonempty finite set and provides an admissible full-cube witness.",
+      "clause": "minimum-cardinality",
+      "conclusion": "The natural infimum of this inhabited set is the attained least cardinality u(k,q), used at q=2.",
+      "definitions": "The minimum is sInf in the natural numbers of the realized cardinalities for the cube and degree in question.",
+      "dependencies": "The definition uses finite cardinality and the local uniqueness predicate. The natural-number infimum has its usual least-element interpretation on an inhabited set.",
+      "hypotheses": "The witness for a size must have that exact cardinality and satisfy the nonnegative cone uniqueness predicate.",
+      "nonvacuity": "The cardinality of the full cube belongs to the defining set because vanishing on the whole cube forces the function to be zero.",
+      "quantifiers": "The set of sizes comprises exactly each natural n for which some uniqueness finset has cardinality n.",
+      "scope_and_credit": "The opening of §3 on p. 7 defines u(k,q) as this minimum and separately names the subcube-cover minimum g(k,q).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The stated convention covers k=0 and k=1. The bound in dimension two is three and the separate exact clause gives four.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The inclusive inequality k+1≤U.card is equivalent on natural cardinalities to excluding every uniqueness set of size at most k.",
+      "definitions": "The antecedent is uniqueness for the nonnegative degree-two Walsh cone. The consequent bounds the natural cardinality of the same set.",
+      "dependencies": "The conjunct uses the local uniqueness predicate and comparisons of natural cardinalities. The text supplies no extra probabilistic or level-set condition.",
+      "hypotheses": "The lower bound uses the same degree cutoff for every k. Uniqueness of U is the only premise beyond its finite cube type.",
+      "nonvacuity": "The full cube satisfies the uniqueness premise in every dimension, so the universal implication always has an instance.",
+      "quantifiers": "Every natural dimension k is followed by a universal quantifier over finite subsets of the k-cube.",
+      "scope_and_credit": "Conjecture 3.7 explicitly asks for this exclusion. Theorem 3.6(3) gives an earlier logarithmic lower bound. The fixed TrureTuring result supplies the full lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality starts at dimension three. The universal lower bound includes dimensions zero, one and two, and the last conjunct gives the exact value in dimension two.",
+      "clause": "exact-minimum-from-dimension-three",
+      "conclusion": "The minimum is precisely k+1, requiring the lower bound and a realized size of k+1.",
+      "definitions": "minUniqueness k 2 is the minimum of cardinalities of all sets for the degree-two nonnegative Walsh cone.",
+      "dependencies": "The minimum uses the frozen uniqueness and cardinality definitions. The paper's upper witness comes from Lemma 2.4 and Theorem 2.5.",
+      "hypotheses": "The levels 1 and k differ by k−1. When k≥3 this distance meets both bounds 2≤|i−j|≤k−1 in Theorem 2.5.",
+      "nonvacuity": "The k one-positive configurations and the all-positive configuration are distinct when k≥3. The paper identifies their union W_{1,k} as a uniqueness set in this range.",
+      "quantifiers": "The equality is quantified over all natural k under the single condition 3≤k.",
+      "scope_and_credit": "The authors supply the upper witness and the conjecture's equality. The fixed #10022 reading uses k≥3, and the TrureTuring result gives the corresponding exact value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper's printed k+1 formula would give three at k=2. The exact full-degree result gives four.",
+      "clause": "dimension-two",
+      "conclusion": "The value u(2,2) equals four because only the full two-dimensional cube is a uniqueness set.",
+      "definitions": "At full degree the cube has four points and the nonnegative cone is the cone of all nonnegative real functions on it.",
+      "dependencies": "The frozen equality uses the same sInf over realized uniqueness cardinalities as the higher-dimensional clause.",
+      "hypotheses": "The degree equals the dimension, so Remark 2.1(1) and Theorem 3.6(6) apply.",
+      "nonvacuity": "The full four-point cube itself is a concrete witness for attaining the minimum.",
+      "quantifiers": "The dimension k and degree cutoff q are each specialized to the natural number two.",
+      "scope_and_credit": "The full-degree value comes from Skalski and Stroiński, with their Remark 2.1 crediting Bogdan et al. The TrureTuring theorem formally supplies this conjunct as well.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the cube is a singleton and the span is constant. At k=1 the span on the two-point cube has the constant and coordinate generators.",
+      "clause": "small-dimensions-and-sign-encoding",
+      "conclusion": "With cutoff two, the low-dimensional families are defined and the all-dimension lower bound has the stated meaning.",
+      "definitions": "Fin k → Bool codes the sign cube with true evaluated to real +1 and false to real −1.",
+      "dependencies": "The code uses Bool, Fin, Finset, the real sign assignment, finite products and real linear span from Mathlib.",
+      "hypotheses": "The paper defines its main Walsh spaces in the range 1≤q≤k. The frozen problem explicitly extends the same generator rule to smaller dimensions.",
+      "nonvacuity": "In both dimensions the constant one belongs to the span and the full cube is a uniqueness set.",
+      "quantifiers": "The same span formula is defined at each natural dimension and the assumption highlights k=0 and k=1.",
+      "scope_and_credit": "The paper supplies the sign cube and generator formula. The explicit extension is the frozen Lean convention, consistent with the fixed theorem's all-natural-dimensions lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f09350ba6b4f31efe91e8a3ecd0e15e147852a10d9170e2c09cc320d61f70f7e",
+  "repository": "lean4human/L4H-20261210-042246-1A5A-smallest-ising-uniqueness-set",
+  "reviewer_operation": "site-review-VNJ5-_rVJkxVzXZ3FGLOQxSlgDclXhvB71rUjoqA3KY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specifies the sign cube, the Walsh generators, their degree-two real span, the cone uniqueness test, and the least cardinality. It requires the universal lower bound, the exact minimum for k≥3, and the value four at k=2. The assumptions specify the Boolean encoding and extend the degree-two span to k=0 and k=1. The anchors account for these definitions and proof obligations. Conjecture 3.7 poses the universal lower bound in its prose. Lemma 2.4 and Theorem 2.5 give the witness for k≥3 used in Theorem 3.6(3). Remark 2.1(1) and Theorem 3.6(6) give the full-degree endpoint.",
+  "source_digest": "67f3928b16e0029efb8e187749101721ee11f8e9ad4ed1f9b6524bef9a6a0947",
+  "target_id": "proposition"
+}
